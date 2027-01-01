@@ -174,9 +174,177 @@
         "action": "DoNothing",
         "post_delay": 300,
         "next": [
-            "多人房_点使用BP"
+            "多人房_BP已满_检查",
+            "多人房_BP加满_长按"
         ],
         "timeout": 4000,
+        "on_error": [
+            "多人房_调度"
+        ]
+    },
+    "多人房_BP加满_长按": {
+        "recognition": "OCR",
+        "expected": "回复BP",
+        "roi": [
+            570,
+            45,
+            160,
+            55
+        ],
+        "action": "Swipe",
+        "begin": [
+            580,
+            300,
+            1,
+            1
+        ],
+        "end": [
+            580,
+            300,
+            1,
+            1
+        ],
+        "duration": 12000,
+        "post_delay": 800,
+        "next": [
+            "多人房_BP加满_检查"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "多人房_调度"
+        ]
+    },
+    "多人房_BP加满_检查": {
+        "recognition": "OCR",
+        "expected": "999",
+        "roi": [
+            605,
+            395,
+            90,
+            48
+        ],
+        "action": "DoNothing",
+        "post_delay": 200,
+        "next": [
+            "多人房_点使用BP"
+        ],
+        "timeout": 1500,
+        "on_error": [
+            "多人房_BP加满_补按"
+        ]
+    },
+    "多人房_BP加满_补按": {
+        "recognition": "OCR",
+        "expected": "回复BP",
+        "roi": [
+            570,
+            45,
+            160,
+            55
+        ],
+        "action": "Swipe",
+        "begin": [
+            580,
+            300,
+            1,
+            1
+        ],
+        "end": [
+            580,
+            300,
+            1,
+            1
+        ],
+        "duration": 6000,
+        "post_delay": 800,
+        "next": [
+            "多人房_BP加满_检查_2"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "多人房_调度"
+        ]
+    },
+    "多人房_BP加满_检查_2": {
+        "recognition": "OCR",
+        "expected": "999",
+        "roi": [
+            605,
+            395,
+            90,
+            48
+        ],
+        "action": "DoNothing",
+        "post_delay": 200,
+        "next": [
+            "多人房_点使用BP"
+        ],
+        "timeout": 1500,
+        "on_error": [
+            "多人房_点使用BP"
+        ]
+    },
+    "多人房_BP补到_巡检": {
+        "recognition": "OCR",
+        "expected": "回复BP",
+        "roi": [
+            570,
+            45,
+            160,
+            55
+        ],
+        "action": "DoNothing",
+        "post_delay": 100,
+        "next": [
+            "多人房_BP补到_达标",
+            "多人房_BP补到_达标超",
+            "多人房_BP补到_点加号"
+        ],
+        "timeout": 600,
+        "on_error": [
+            "多人房_调度"
+        ]
+    },
+    "多人房_BP补到_达标超": {
+        "recognition": "OCR",
+        "expected": "999",
+        "roi": [
+            605,
+            395,
+            90,
+            48
+        ],
+        "action": "DoNothing",
+        "post_delay": 100,
+        "next": [
+            "多人房_BP超档_关闭弹窗"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "多人房_调度"
+        ]
+    },
+    "多人房_BP补到_点加号": {
+        "recognition": "OCR",
+        "expected": "回复BP",
+        "roi": [
+            570,
+            45,
+            160,
+            55
+        ],
+        "action": "Click",
+        "target": [
+            580,
+            300,
+            1,
+            1
+        ],
+        "post_delay": 250,
+        "next": [
+            "多人房_BP补到_巡检"
+        ],
+        "timeout": 3000,
         "on_error": [
             "多人房_调度"
         ]
@@ -197,7 +365,7 @@
         ],
         "timeout": 3000,
         "on_error": [
-            "多人房_回复BP弹窗"
+            "多人房_BP未生效_关闭弹窗"
         ]
     },
     "多人房_战斗结算页": {
@@ -1255,7 +1423,8 @@
         "action": "Click",
         "post_delay": 1500,
         "next": [
-            "多人房_回复BP弹窗"
+            "多人房_回复BP弹窗",
+            "多人房_房间等待出击"
         ],
         "timeout": 4000,
         "on_error": [
@@ -1431,6 +1600,101 @@
         "timeout": 3000,
         "on_error": [
             "多人房_兜底恢复"
+        ]
+    },
+    "多人房_BP补到_达标": {
+        "recognition": "OCR",
+        "expected": [
+            "600",
+            "601",
+            "602",
+            "603",
+            "604",
+            "605"
+        ],
+        "roi": [
+            605,
+            395,
+            90,
+            48
+        ],
+        "action": "DoNothing",
+        "post_delay": 100,
+        "next": [
+            "多人房_点使用BP"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "多人房_调度"
+        ]
+    },
+    "多人房_BP超档_关闭弹窗": {
+        "recognition": "OCR",
+        "expected": "回复BP",
+        "roi": [
+            570,
+            45,
+            160,
+            55
+        ],
+        "action": "Click",
+        "target": [
+            1198,
+            98,
+            1,
+            1
+        ],
+        "post_delay": 1200,
+        "next": [
+            "多人房_调度"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "多人房_调度"
+        ]
+    },
+    "多人房_BP已满_检查": {
+        "recognition": "OCR",
+        "expected": "999",
+        "roi": [
+            605,
+            395,
+            90,
+            48
+        ],
+        "action": "DoNothing",
+        "post_delay": 100,
+        "next": [
+            "多人房_BP超档_关闭弹窗"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "多人房_调度"
+        ]
+    },
+    "多人房_BP未生效_关闭弹窗": {
+        "recognition": "OCR",
+        "expected": "回复BP",
+        "roi": [
+            570,
+            45,
+            160,
+            55
+        ],
+        "action": "Click",
+        "target": [
+            1198,
+            98,
+            1,
+            1
+        ],
+        "post_delay": 1200,
+        "next": [
+            "多人房_调度"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "多人房_调度"
         ]
     }
 }
