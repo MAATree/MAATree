@@ -87,7 +87,8 @@
         "interface/tasks/monthly_card.json",
         "interface/tasks/high_diff_shop.json",
         "interface/tasks/shop.json",
-        "interface/tasks/astral.json"
+        "interface/tasks/astral.json",
+        "interface/tasks/multi_room.json"
     ],
     "preset": [
         {

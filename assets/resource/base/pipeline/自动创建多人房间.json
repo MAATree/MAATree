@@ -1,0 +1,1208 @@
+{
+    "开始创建多人房间": {
+        "next": [
+            "多人房_调度"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "多人房_兜底恢复"
+        ]
+    },
+    "多人房_调度": {
+        "next": [
+            "多人房_断线弹窗",
+            "多人房_BP确认弹窗",
+            "多人房_回复BP弹窗",
+            "多人房_战斗结算页",
+            "多人房_战斗胜利",
+            "多人房_房间等待出击",
+            "多人房_在战斗中",
+            "多人房_加载中",
+            "多人房_在创建房间",
+            "多人房_在选择关卡",
+            "多人房_在联机大厅",
+            "多人房_在关卡界面",
+            "多人房_在主界面"
+        ],
+        "timeout": 20000,
+        "on_error": [
+            "多人房_兜底恢复"
+        ]
+    },
+    "多人房_兜底恢复": {
+        "recognition": "DirectHit",
+        "action": "DoNothing",
+        "next": [
+            "多人房_在主界面",
+            "[JumpBack]ReturnMain"
+        ],
+        "timeout": 20000,
+        "on_error": [
+            "多人房_重启_停止"
+        ]
+    },
+    "多人房_断线弹窗": {
+        "recognition": "OCR",
+        "expected": [
+            "连接失败",
+            "网络已断开"
+        ],
+        "roi": [
+            490,
+            303,
+            309,
+            78
+        ],
+        "action": "DoNothing",
+        "focus": true,
+        "focus_tip": "自动创建多人房间：检测到断线，重启游戏后重新开始",
+        "focus_tip_color": "Red",
+        "next": [
+            "多人房_重启_停止"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "多人房_兜底恢复"
+        ]
+    },
+    "多人房_重启_停止": {
+        "action": "StopApp",
+        "package": "com.orlesh.yjzs",
+        "post_delay": 1000,
+        "next": [
+            "多人房_重启_启动"
+        ]
+    },
+    "多人房_重启_启动": {
+        "action": "StartApp",
+        "package": "com.orlesh.yjzs/com.orlesh.sdkdemo.PrivateActivity",
+        "post_delay": 3000,
+        "timeout": 60000,
+        "next": [
+            "多人房_重启后主界面",
+            "[JumpBack]ReturnMainButton",
+            "[JumpBack]CreateTeamClose",
+            "[JumpBack]更新_确定",
+            "[JumpBack]QuickJoinCancel",
+            "[JumpBack]重连房间_确定",
+            "[JumpBack]进入游戏_加载中",
+            "[JumpBack]进入",
+            "[JumpBack]点击开始按钮",
+            "[JumpBack]取消",
+            "[JumpBack]点击空白处关闭",
+            "[JumpBack]领取物资",
+            "[JumpBack]关闭页面1",
+            "[JumpBack]关闭周历",
+            "[JumpBack]关闭超值礼包",
+            "[JumpBack]KinnaraFinishBatttle",
+            "[JumpBack]重试",
+            "[JumpBack]BattleEndReturn",
+            "[JumpBack]SweepEndConfirm"
+        ],
+        "on_error": [
+            "多人房_重启_停止"
+        ]
+    },
+    "多人房_重启后主界面": {
+        "recognition": "TemplateMatch",
+        "template": "Main/主界面标识__1207_36_55_49__1157_0_123_135.png",
+        "roi": [
+            1201,
+            30,
+            65,
+            58
+        ],
+        "action": "DoNothing",
+        "post_delay": 500,
+        "next": [
+            "多人房_调度"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "多人房_兜底恢复"
+        ]
+    },
+    "多人房_BP确认弹窗": {
+        "recognition": "And",
+        "all_of": [
+            {
+                "recognition": "OCR",
+                "expected": "BP",
+                "roi": [
+                    400,
+                    330,
+                    180,
+                    60
+                ]
+            },
+            {
+                "recognition": "OCR",
+                "expected": "确定",
+                "roi": [
+                    560,
+                    440,
+                    200,
+                    80
+                ]
+            }
+        ],
+        "action": "Click",
+        "target": [
+            676,
+            480,
+            1,
+            1
+        ],
+        "post_delay": 1500,
+        "next": [
+            "多人房_调度"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "多人房_调度"
+        ]
+    },
+    "多人房_回复BP弹窗": {
+        "recognition": "OCR",
+        "expected": "回复BP",
+        "roi": [
+            570,
+            45,
+            160,
+            55
+        ],
+        "action": "DoNothing",
+        "post_delay": 300,
+        "next": [
+            "多人房_点使用BP"
+        ],
+        "timeout": 4000,
+        "on_error": [
+            "多人房_调度"
+        ]
+    },
+    "多人房_点使用BP": {
+        "recognition": "OCR",
+        "expected": "使用",
+        "roi": [
+            740,
+            390,
+            140,
+            70
+        ],
+        "action": "Click",
+        "post_delay": 1200,
+        "next": [
+            "多人房_BP确认弹窗"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "多人房_回复BP弹窗"
+        ]
+    },
+    "多人房_战斗结算页": {
+        "recognition": "OCR",
+        "expected": "战斗结算",
+        "roi": [
+            25,
+            15,
+            320,
+            60
+        ],
+        "action": "DoNothing",
+        "post_delay": 600,
+        "next": [
+            "多人房_点继续"
+        ],
+        "timeout": 10000,
+        "on_error": [
+            "多人房_调度"
+        ]
+    },
+    "多人房_点继续": {
+        "recognition": "OCR",
+        "expected": "继续",
+        "roi": [
+            1020,
+            600,
+            240,
+            110
+        ],
+        "action": "Click",
+        "post_delay": 1500,
+        "next": [
+            "多人房_调度"
+        ],
+        "timeout": 5000,
+        "on_error": [
+            "多人房_战斗结算页"
+        ]
+    },
+    "多人房_战斗胜利": {
+        "recognition": "TemplateMatch",
+        "template": "Common/战斗胜利.png",
+        "roi": [
+            230,
+            145,
+            828,
+            419
+        ],
+        "action": "DoNothing",
+        "post_delay": 1000,
+        "next": [
+            "多人房_调度"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "多人房_调度"
+        ]
+    },
+    "多人房_在战斗中": {
+        "recognition": "OCR",
+        "expected": [
+            "回合",
+            "阶段"
+        ],
+        "roi": [
+            0,
+            6,
+            237,
+            44
+        ],
+        "action": "DoNothing",
+        "post_delay": 1500,
+        "next": [
+            "多人房_调度"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "多人房_调度"
+        ]
+    },
+    "多人房_加载中": {
+        "recognition": "TemplateMatch",
+        "template": "Common/加载界面.png",
+        "roi": [
+            373,
+            155,
+            544,
+            413
+        ],
+        "action": "DoNothing",
+        "post_delay": 1000,
+        "next": [
+            "多人房_调度"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "多人房_调度"
+        ]
+    },
+    "多人房_在主界面": {
+        "recognition": "TemplateMatch",
+        "template": "Main/主界面标识__1207_36_55_49__1157_0_123_135.png",
+        "roi": [
+            1201,
+            30,
+            65,
+            58
+        ],
+        "action": "DoNothing",
+        "next": [
+            "多人房_点联机"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "多人房_兜底恢复"
+        ]
+    },
+    "多人房_点联机": {
+        "recognition": "OCR",
+        "expected": [
+            "联",
+            "机"
+        ],
+        "roi": [
+            1125,
+            300,
+            140,
+            75
+        ],
+        "action": "Click",
+        "post_delay": 1500,
+        "next": [
+            "多人房_调度"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "多人房_兜底恢复"
+        ]
+    },
+    "多人房_在联机大厅": {
+        "recognition": "OCR",
+        "expected": "多人战",
+        "roi": [
+            30,
+            290,
+            280,
+            160
+        ],
+        "action": "DoNothing",
+        "post_delay": 200,
+        "next": [
+            "多人房_点创建多人战房间"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "多人房_兜底恢复"
+        ]
+    },
+    "多人房_点创建多人战房间": {
+        "recognition": "OCR",
+        "expected": "多人战",
+        "roi": [
+            30,
+            290,
+            280,
+            160
+        ],
+        "action": "Click",
+        "target": [
+            165,
+            365,
+            1,
+            1
+        ],
+        "post_delay": 2000,
+        "next": [
+            "多人房_调度"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "多人房_兜底恢复"
+        ]
+    },
+    "多人房_在选择关卡": {
+        "recognition": "OCR",
+        "expected": "选择关卡",
+        "roi": [
+            560,
+            15,
+            180,
+            55
+        ],
+        "action": "DoNothing",
+        "post_delay": 200,
+        "next": [
+            "多人房_目标关卡可见",
+            "多人房_关卡已选中目标",
+            "多人房_关卡在顶部",
+            "多人房_关卡列表回顶"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "多人房_兜底恢复"
+        ]
+    },
+    "多人房_关卡已选中目标": {
+        "recognition": "OCR",
+        "expected": "乐园之影",
+        "roi": [
+            900,
+            345,
+            350,
+            70
+        ],
+        "action": "DoNothing",
+        "post_delay": 300,
+        "next": [
+            "多人房_点选择关卡确定"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "多人房_兜底恢复"
+        ]
+    },
+    "多人房_关卡在顶部": {
+        "recognition": "OCR",
+        "expected": "当期活动",
+        "roi": [
+            60,
+            95,
+            280,
+            60
+        ],
+        "action": "DoNothing",
+        "post_delay": 200,
+        "next": [
+            "多人房_关卡翻页"
+        ],
+        "timeout": 2000,
+        "on_error": [
+            "多人房_关卡列表回顶"
+        ]
+    },
+    "多人房_关卡列表回顶": {
+        "recognition": "OCR",
+        "expected": "选择关卡",
+        "roi": [
+            560,
+            15,
+            180,
+            55
+        ],
+        "action": "Swipe",
+        "begin": [
+            450,
+            230,
+            1,
+            1
+        ],
+        "end": [
+            450,
+            570,
+            1,
+            1
+        ],
+        "duration": 300,
+        "post_delay": 400,
+        "next": [
+            "多人房_关卡回顶_2"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "多人房_兜底恢复"
+        ]
+    },
+    "多人房_关卡回顶_2": {
+        "recognition": "OCR",
+        "expected": "选择关卡",
+        "roi": [
+            560,
+            15,
+            180,
+            55
+        ],
+        "action": "Swipe",
+        "begin": [
+            450,
+            230,
+            1,
+            1
+        ],
+        "end": [
+            450,
+            570,
+            1,
+            1
+        ],
+        "duration": 300,
+        "post_delay": 400,
+        "next": [
+            "多人房_关卡回顶_3"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "多人房_兜底恢复"
+        ]
+    },
+    "多人房_关卡回顶_3": {
+        "recognition": "OCR",
+        "expected": "选择关卡",
+        "roi": [
+            560,
+            15,
+            180,
+            55
+        ],
+        "action": "Swipe",
+        "begin": [
+            450,
+            230,
+            1,
+            1
+        ],
+        "end": [
+            450,
+            570,
+            1,
+            1
+        ],
+        "duration": 300,
+        "post_delay": 400,
+        "next": [
+            "多人房_关卡回顶_4"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "多人房_兜底恢复"
+        ]
+    },
+    "多人房_关卡回顶_4": {
+        "recognition": "OCR",
+        "expected": "选择关卡",
+        "roi": [
+            560,
+            15,
+            180,
+            55
+        ],
+        "action": "Swipe",
+        "begin": [
+            450,
+            230,
+            1,
+            1
+        ],
+        "end": [
+            450,
+            570,
+            1,
+            1
+        ],
+        "duration": 300,
+        "post_delay": 400,
+        "next": [
+            "多人房_关卡回顶_5"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "多人房_兜底恢复"
+        ]
+    },
+    "多人房_关卡回顶_5": {
+        "recognition": "OCR",
+        "expected": "选择关卡",
+        "roi": [
+            560,
+            15,
+            180,
+            55
+        ],
+        "action": "Swipe",
+        "begin": [
+            450,
+            230,
+            1,
+            1
+        ],
+        "end": [
+            450,
+            570,
+            1,
+            1
+        ],
+        "duration": 300,
+        "post_delay": 400,
+        "next": [
+            "多人房_关卡翻页"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "多人房_兜底恢复"
+        ]
+    },
+    "多人房_关卡翻页": {
+        "recognition": "OCR",
+        "expected": "选择关卡",
+        "roi": [
+            560,
+            15,
+            180,
+            55
+        ],
+        "action": "Swipe",
+        "begin": [
+            450,
+            580,
+            1,
+            1
+        ],
+        "end": [
+            450,
+            220,
+            1,
+            1
+        ],
+        "duration": 600,
+        "post_delay": 900,
+        "next": [
+            "多人房_目标关卡可见",
+            "多人房_关卡翻页_2"
+        ],
+        "timeout": 4000,
+        "on_error": [
+            "多人房_兜底恢复"
+        ]
+    },
+    "多人房_关卡翻页_2": {
+        "recognition": "OCR",
+        "expected": "选择关卡",
+        "roi": [
+            560,
+            15,
+            180,
+            55
+        ],
+        "action": "Swipe",
+        "begin": [
+            450,
+            560,
+            1,
+            1
+        ],
+        "end": [
+            450,
+            300,
+            1,
+            1
+        ],
+        "duration": 500,
+        "post_delay": 900,
+        "next": [
+            "多人房_目标关卡可见"
+        ],
+        "timeout": 4000,
+        "on_error": [
+            "多人房_兜底恢复"
+        ]
+    },
+    "多人房_目标关卡可见": {
+        "recognition": "TemplateMatch",
+        "template": "MultiRoom/关卡_乐园之影讨伐战.png",
+        "threshold": 0.85,
+        "roi": [
+            30,
+            110,
+            890,
+            540
+        ],
+        "action": "Click",
+        "post_delay": 1200,
+        "next": [
+            "多人房_点选择关卡确定"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "多人房_兜底恢复"
+        ]
+    },
+    "多人房_点选择关卡确定": {
+        "recognition": "OCR",
+        "expected": "确定",
+        "roi": [
+            1020,
+            600,
+            160,
+            75
+        ],
+        "action": "Click",
+        "target": [
+            1100,
+            635,
+            1,
+            1
+        ],
+        "post_delay": 1800,
+        "next": [
+            "多人房_调度"
+        ],
+        "timeout": 4000,
+        "on_error": [
+            "多人房_兜底恢复"
+        ]
+    },
+    "多人房_在创建房间": {
+        "recognition": "OCR",
+        "expected": "房间设置",
+        "roi": [
+            560,
+            135,
+            180,
+            55
+        ],
+        "action": "DoNothing",
+        "post_delay": 200,
+        "next": [
+            "多人房_确保公开",
+            "多人房_点创建房间确定"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "多人房_兜底恢复"
+        ]
+    },
+    "多人房_确保公开": {
+        "recognition": "TemplateMatch",
+        "template": "MultiRoom/开关_非公开.png",
+        "threshold": 0.9,
+        "roi": [
+            470,
+            188,
+            100,
+            50
+        ],
+        "action": "Click",
+        "target": [
+            511,
+            213,
+            1,
+            1
+        ],
+        "post_delay": 600,
+        "next": [
+            "多人房_确保公开",
+            "多人房_点创建房间确定"
+        ],
+        "timeout": 2000,
+        "on_error": [
+            "多人房_点创建房间确定"
+        ]
+    },
+    "多人房_确保非公开": {
+        "recognition": "TemplateMatch",
+        "template": "MultiRoom/开关_公开.png",
+        "threshold": 0.9,
+        "roi": [
+            470,
+            188,
+            100,
+            50
+        ],
+        "action": "Click",
+        "target": [
+            511,
+            213,
+            1,
+            1
+        ],
+        "post_delay": 600,
+        "next": [
+            "多人房_确保非公开",
+            "多人房_点创建房间确定"
+        ],
+        "timeout": 2000,
+        "on_error": [
+            "多人房_点创建房间确定"
+        ]
+    },
+    "多人房_点创建房间确定": {
+        "recognition": "OCR",
+        "expected": "确定",
+        "roi": [
+            785,
+            565,
+            125,
+            80
+        ],
+        "action": "Click",
+        "target": [
+            845,
+            605,
+            1,
+            1
+        ],
+        "post_delay": 2000,
+        "next": [
+            "多人房_新房间_去更换阵容"
+        ],
+        "timeout": 4000,
+        "on_error": [
+            "多人房_兜底恢复"
+        ]
+    },
+    "多人房_新房间_去更换阵容": {
+        "recognition": "OCR",
+        "expected": "更换阵容",
+        "roi": [
+            60,
+            640,
+            230,
+            70
+        ],
+        "action": "Click",
+        "target": [
+            150,
+            678,
+            1,
+            1
+        ],
+        "post_delay": 1800,
+        "next": [
+            "多人房_选择支援虚数体弹窗"
+        ],
+        "timeout": 4000,
+        "on_error": [
+            "多人房_兜底恢复"
+        ]
+    },
+    "多人房_选择支援虚数体弹窗": {
+        "recognition": "OCR",
+        "expected": [
+            "选择",
+            "支援",
+            "虚数体"
+        ],
+        "roi": [
+            570,
+            45,
+            230,
+            55
+        ],
+        "action": "DoNothing",
+        "post_delay": 400,
+        "next": [
+            "多人房_选助战虚数体"
+        ],
+        "timeout": 4000,
+        "on_error": [
+            "多人房_兜底恢复"
+        ]
+    },
+    "多人房_选助战虚数体": {
+        "recognition": "OCR",
+        "expected": [
+            "凝冰",
+            "劫炎",
+            "砾岩",
+            "飓风",
+            "煌光",
+            "幽冥"
+        ],
+        "roi": [
+            180,
+            365,
+            1060,
+            100
+        ],
+        "action": "Click",
+        "post_delay": 1500,
+        "next": [
+            "多人房_队伍界面"
+        ],
+        "timeout": 4000,
+        "on_error": [
+            "多人房_兜底恢复"
+        ]
+    },
+    "多人房_队伍界面": {
+        "recognition": "TemplateMatch",
+        "template": "MultiRoom/准备按钮.png",
+        "roi": [
+            1000,
+            560,
+            280,
+            90
+        ],
+        "action": "DoNothing",
+        "post_delay": 300,
+        "next": [
+            "多人房_队伍选属性"
+        ],
+        "timeout": 4000,
+        "on_error": [
+            "多人房_兜底恢复"
+        ]
+    },
+    "多人房_队伍选属性": {
+        "recognition": "TemplateMatch",
+        "template": "Team/火.png",
+        "roi": [
+            38,
+            118,
+            102,
+            443
+        ],
+        "action": "Click",
+        "post_delay": 800,
+        "next": [
+            "多人房_队伍选序号"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "多人房_兜底恢复"
+        ]
+    },
+    "多人房_队伍选序号": {
+        "recognition": "TemplateMatch",
+        "template": "MultiRoom/准备按钮.png",
+        "roi": [
+            1000,
+            560,
+            280,
+            90
+        ],
+        "action": "Click",
+        "target": [
+            1160,
+            189,
+            1,
+            1
+        ],
+        "post_delay": 800,
+        "next": [
+            "多人房_点准备"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "多人房_兜底恢复"
+        ]
+    },
+    "多人房_点准备": {
+        "recognition": "TemplateMatch",
+        "template": "MultiRoom/准备按钮.png",
+        "roi": [
+            1000,
+            560,
+            280,
+            90
+        ],
+        "action": "Click",
+        "target": [
+            1156,
+            608,
+            1,
+            1
+        ],
+        "post_delay": 1800,
+        "next": [
+            "多人房_回房间_勾选自动出战"
+        ],
+        "timeout": 4000,
+        "on_error": [
+            "多人房_兜底恢复"
+        ]
+    },
+    "多人房_回房间_勾选自动出战": {
+        "recognition": "And",
+        "all_of": [
+            {
+                "recognition": "OCR",
+                "expected": "更换阵容",
+                "roi": [
+                    60,
+                    640,
+                    230,
+                    70
+                ]
+            },
+            {
+                "recognition": "TemplateMatch",
+                "template": "MultiRoom/未勾选.png",
+                "threshold": 0.8,
+                "roi": [
+                    780,
+                    640,
+                    80,
+                    60
+                ]
+            }
+        ],
+        "action": "Click",
+        "target": [
+            813,
+            670,
+            1,
+            1
+        ],
+        "post_delay": 700,
+        "next": [
+            "多人房_回房间_点BP加号"
+        ],
+        "timeout": 5000,
+        "on_error": [
+            "多人房_兜底恢复"
+        ]
+    },
+    "多人房_回房间_点BP加号": {
+        "recognition": "TemplateMatch",
+        "template": "Common/加bp按钮__1223_33_31_29__1173_0_107_112.png",
+        "threshold": 0.85,
+        "roi": [
+            1173,
+            0,
+            107,
+            112
+        ],
+        "action": "Click",
+        "post_delay": 1500,
+        "next": [
+            "多人房_回复BP弹窗"
+        ],
+        "timeout": 4000,
+        "on_error": [
+            "多人房_兜底恢复"
+        ]
+    },
+    "多人房_房间等待出击": {
+        "recognition": "OCR",
+        "expected": "更换阵容",
+        "roi": [
+            60,
+            640,
+            230,
+            70
+        ],
+        "action": "DoNothing",
+        "post_delay": 300,
+        "next": [
+            "多人房_房间_点出击亮",
+            "多人房_回复BP弹窗",
+            "多人房_加载中",
+            "多人房_在战斗中",
+            "多人房_战斗胜利",
+            "多人房_战斗结算页"
+        ],
+        "timeout": 20000,
+        "on_error": [
+            "多人房_退出房间_点返回"
+        ]
+    },
+    "多人房_房间_点出击亮": {
+        "recognition": "ColorMatch",
+        "lower": [
+            160,
+            165,
+            180
+        ],
+        "upper": [
+            225,
+            230,
+            245
+        ],
+        "roi": [
+            1196,
+            644,
+            16,
+            16
+        ],
+        "action": "Click",
+        "target": [
+            1144,
+            669,
+            1,
+            1
+        ],
+        "post_delay": 1000,
+        "next": [
+            "多人房_调度"
+        ],
+        "timeout": 2000,
+        "on_error": [
+            "多人房_调度"
+        ]
+    },
+    "多人房_退出房间_点返回": {
+        "recognition": "OCR",
+        "expected": "更换阵容",
+        "roi": [
+            60,
+            640,
+            230,
+            70
+        ],
+        "action": "Click",
+        "target": [
+            70,
+            35,
+            1,
+            1
+        ],
+        "post_delay": 1200,
+        "next": [
+            "多人房_解散房间弹窗"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "多人房_兜底恢复"
+        ]
+    },
+    "多人房_解散房间弹窗": {
+        "recognition": "OCR",
+        "expected": "是否退出",
+        "roi": [
+            540,
+            320,
+            200,
+            55
+        ],
+        "action": "DoNothing",
+        "post_delay": 300,
+        "next": [
+            "多人房_点解散"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "多人房_兜底恢复"
+        ]
+    },
+    "多人房_点解散": {
+        "recognition": "OCR",
+        "expected": "解散",
+        "roi": [
+            415,
+            450,
+            175,
+            70
+        ],
+        "action": "Click",
+        "target": [
+            497,
+            485,
+            1,
+            1
+        ],
+        "post_delay": 2000,
+        "next": [
+            "多人房_调度"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "多人房_兜底恢复"
+        ]
+    },
+    "多人房_在关卡界面": {
+        "recognition": "OCR",
+        "expected": "快速加入",
+        "roi": [
+            1110,
+            600,
+            160,
+            80
+        ],
+        "action": "DoNothing",
+        "post_delay": 300,
+        "next": [
+            "多人房_关卡界面_返回主页"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "多人房_兜底恢复"
+        ]
+    },
+    "多人房_关卡界面_返回主页": {
+        "recognition": "OCR",
+        "expected": "快速加入",
+        "roi": [
+            1110,
+            600,
+            160,
+            80
+        ],
+        "action": "Click",
+        "target": [
+            102,
+            40,
+            1,
+            1
+        ],
+        "post_delay": 2000,
+        "next": [
+            "多人房_调度"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "多人房_兜底恢复"
+        ]
+    }
+}

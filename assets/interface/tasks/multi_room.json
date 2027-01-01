@@ -1,0 +1,268 @@
+{
+    "task": [
+        {
+            "name": "自动创建多人房间",
+            "entry": "开始创建多人房间",
+            "option": [
+                "多人房目标关卡",
+                "多人房房间公开",
+                "多人房出战队伍选择",
+                "多人房出战队伍序号",
+                "多人房助战虚数体"
+            ],
+            "pipeline_override": {
+                "等待进入": {
+                    "next": "主页检测"
+                },
+                "礼包检测": {
+                    "next": "开始创建多人房间"
+                }
+            },
+            "doc": "[color:blue][size:20]从主页进入联机大厅→创建多人战房间→选择目标关卡→设置公开范围→更换阵容（支援虚数体/出战队伍选择/队伍序号）→勾选返回房间自动出战→回复BP→出击→战斗胜利→结算点“继续”。[/size][/color]\n[color=blue][size:20]结算后回到房间会自动继续出战；若房间内有其他玩家未准备导致“出击”变灰，等待20秒后自动返回→解散房间→在关卡界面返回主页，并重新建房循环执行。[/size][/color]\n[color:red][size:20]每场出击会消耗BP，BP不足时会自动使用大BP药水回复BP，请注意药水数量。[/size][/color]\n[color:blue][size:20]请确保助战列表中拥有所选系列的虚数体（老王：凝冰/劫炎/砾岩/飓风/煌光/幽冥；方阵：绀碧/红莲/钢岩/暴风/辉煌/宵暗）。[/size][/color]",
+            "repeatable": true,
+            "repeat_count": 1
+        }
+    ],
+    "option": {
+        "多人房目标关卡": {
+            "default_case": "乐园之影讨伐战",
+            "cases": [
+                {
+                    "name": "乐园之影讨伐战",
+                    "pipeline_override": {
+                        "多人房_目标关卡可见": {
+                            "template": "MultiRoom/关卡_乐园之影讨伐战.png"
+                        },
+                        "多人房_关卡已选中目标": {
+                            "expected": "乐园之影"
+                        }
+                    }
+                },
+                {
+                    "name": "红莲之影讨伐战",
+                    "pipeline_override": {
+                        "多人房_目标关卡可见": {
+                            "template": "MultiRoom/关卡_红莲之影讨伐战.png"
+                        },
+                        "多人房_关卡已选中目标": {
+                            "expected": "红莲之影"
+                        }
+                    }
+                },
+                {
+                    "name": "繁星之影讨伐战",
+                    "pipeline_override": {
+                        "多人房_目标关卡可见": {
+                            "template": "MultiRoom/关卡_繁星之影讨伐战.png"
+                        },
+                        "多人房_关卡已选中目标": {
+                            "expected": "繁星之影"
+                        }
+                    }
+                },
+                {
+                    "name": "禁忌之影讨伐战",
+                    "pipeline_override": {
+                        "多人房_目标关卡可见": {
+                            "template": "MultiRoom/关卡_禁忌之影讨伐战.png"
+                        },
+                        "多人房_关卡已选中目标": {
+                            "expected": "禁忌之影"
+                        }
+                    }
+                }
+            ]
+        },
+        "多人房房间公开": {
+            "default_case": "公开",
+            "cases": [
+                {
+                    "name": "公开",
+                    "pipeline_override": {}
+                },
+                {
+                    "name": "非公开",
+                    "pipeline_override": {
+                        "多人房_在创建房间": {
+                            "next": [
+                                "多人房_确保非公开",
+                                "多人房_点创建房间确定"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        "多人房出战队伍选择": {
+            "default_case": "火",
+            "cases": [
+                {
+                    "name": "火",
+                    "pipeline_override": {
+                        "多人房_队伍选属性": {
+                            "template": "Team/火.png"
+                        }
+                    }
+                },
+                {
+                    "name": "水",
+                    "pipeline_override": {
+                        "多人房_队伍选属性": {
+                            "template": "Team/水.png"
+                        }
+                    }
+                },
+                {
+                    "name": "风",
+                    "pipeline_override": {
+                        "多人房_队伍选属性": {
+                            "template": "Team/风.png"
+                        }
+                    }
+                },
+                {
+                    "name": "土",
+                    "pipeline_override": {
+                        "多人房_队伍选属性": {
+                            "template": "Team/土.png"
+                        }
+                    }
+                },
+                {
+                    "name": "光",
+                    "pipeline_override": {
+                        "多人房_队伍选属性": {
+                            "template": "Team/光.png"
+                        }
+                    }
+                },
+                {
+                    "name": "暗",
+                    "pipeline_override": {
+                        "多人房_队伍选属性": {
+                            "template": "Team/暗.png"
+                        }
+                    }
+                }
+            ]
+        },
+        "多人房出战队伍序号": {
+            "default_case": "队伍1",
+            "cases": [
+                {
+                    "name": "队伍1",
+                    "pipeline_override": {
+                        "多人房_队伍选序号": {
+                            "target": [
+                                1160,
+                                189,
+                                1,
+                                1
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "队伍2",
+                    "pipeline_override": {
+                        "多人房_队伍选序号": {
+                            "target": [
+                                1160,
+                                251,
+                                1,
+                                1
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "队伍3",
+                    "pipeline_override": {
+                        "多人房_队伍选序号": {
+                            "target": [
+                                1161,
+                                310,
+                                1,
+                                1
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "队伍4",
+                    "pipeline_override": {
+                        "多人房_队伍选序号": {
+                            "target": [
+                                1161,
+                                374,
+                                1,
+                                1
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "队伍5",
+                    "pipeline_override": {
+                        "多人房_队伍选序号": {
+                            "target": [
+                                1160,
+                                434,
+                                1,
+                                1
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "队伍6",
+                    "pipeline_override": {
+                        "多人房_队伍选序号": {
+                            "target": [
+                                1159,
+                                497,
+                                1,
+                                1
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        "多人房助战虚数体": {
+            "default_case": "老王",
+            "cases": [
+                {
+                    "name": "老王",
+                    "pipeline_override": {
+                        "多人房_选助战虚数体": {
+                            "expected": [
+                                "凝冰",
+                                "劫炎",
+                                "砾岩",
+                                "飓风",
+                                "煌光",
+                                "幽冥"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "方阵",
+                    "pipeline_override": {
+                        "多人房_选助战虚数体": {
+                            "expected": [
+                                "绀碧",
+                                "红莲",
+                                "钢岩",
+                                "暴风",
+                                "辉煌",
+                                "宵暗"
+                            ]
+                        }
+                    }
+                }
+            ]
+        }
+    }
+}
