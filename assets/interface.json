@@ -24,6 +24,38 @@
                 "keyboard": "Seize",
                 "screencap": "FramePool"
             }
+        },
+        {
+            "name": "Win32 后台模式（光标同步）",
+            "type": "Win32",
+            "permission_required": true,
+            "display_short_side": 720,
+            "attach_resource_path": [
+                "resource/win32"
+            ],
+            "win32": {
+                "class_regex": "UnityWndClass",
+                "window_regex": "([Ee]ternal\\s*[Tt]ree|悠久之树)",
+                "mouse": "SendMessageWithCursorPos",
+                "keyboard": "PostMessage",
+                "screencap": "Background"
+            }
+        },
+        {
+            "name": "Win32 后台模式（窗口对齐）",
+            "type": "Win32",
+            "permission_required": true,
+            "display_short_side": 720,
+            "attach_resource_path": [
+                "resource/win32"
+            ],
+            "win32": {
+                "class_regex": "UnityWndClass",
+                "window_regex": "([Ee]ternal\\s*[Tt]ree|悠久之树)",
+                "mouse": "SendMessageWithWindowPos",
+                "keyboard": "PostMessage",
+                "screencap": "Background"
+            }
         }
     ],
     "resource": [
