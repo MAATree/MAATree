@@ -408,15 +408,15 @@
         "recognition": "OCR",
         "expected": "乐园之影",
         "roi": [
-            900,
-            345,
+            930,
             350,
-            70
+            310,
+            45
         ],
         "action": "DoNothing",
         "post_delay": 300,
         "next": [
-            "多人房_点选择关卡确定"
+            "多人房_核对选中真源"
         ],
         "timeout": 3000,
         "on_error": [
@@ -660,7 +660,8 @@
         "duration": 500,
         "post_delay": 900,
         "next": [
-            "多人房_目标关卡可见"
+            "多人房_目标关卡可见",
+            "多人房_关卡翻页_3"
         ],
         "timeout": 4000,
         "on_error": [
@@ -680,7 +681,7 @@
         "action": "Click",
         "post_delay": 1200,
         "next": [
-            "多人房_点选择关卡确定"
+            "多人房_核对选中真源"
         ],
         "timeout": 3000,
         "on_error": [
@@ -708,6 +709,233 @@
             "多人房_调度"
         ],
         "timeout": 4000,
+        "on_error": [
+            "多人房_兜底恢复"
+        ]
+    },
+    "多人房_核对选中真源": {
+        "recognition": "OCR",
+        "expected": "真源",
+        "roi": [
+            995,
+            398,
+            75,
+            32
+        ],
+        "action": "DoNothing",
+        "post_delay": 300,
+        "next": [
+            "多人房_核对目标关卡名"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "多人房_误选神使检查"
+        ]
+    },
+    "多人房_核对目标关卡名": {
+        "recognition": "OCR",
+        "expected": "乐园之影",
+        "roi": [
+            930,
+            350,
+            310,
+            45
+        ],
+        "action": "DoNothing",
+        "post_delay": 200,
+        "next": [
+            "多人房_点选择关卡确定"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "多人房_兜底恢复"
+        ]
+    },
+    "多人房_误选神使检查": {
+        "recognition": "OCR",
+        "expected": "神使",
+        "roi": [
+            995,
+            398,
+            75,
+            32
+        ],
+        "action": "DoNothing",
+        "post_delay": 200,
+        "next": [
+            "多人房_放弃创建_关闭弹窗"
+        ],
+        "timeout": 1500,
+        "on_error": [
+            "多人房_兜底恢复"
+        ]
+    },
+    "多人房_关卡翻页_3": {
+        "recognition": "OCR",
+        "expected": "选择关卡",
+        "roi": [
+            560,
+            15,
+            180,
+            55
+        ],
+        "action": "Swipe",
+        "begin": [
+            450,
+            580,
+            1,
+            1
+        ],
+        "end": [
+            450,
+            220,
+            1,
+            1
+        ],
+        "duration": 600,
+        "post_delay": 900,
+        "next": [
+            "多人房_目标关卡可见",
+            "多人房_未找到_到底检查"
+        ],
+        "timeout": 4000,
+        "on_error": [
+            "多人房_兜底恢复"
+        ]
+    },
+    "多人房_未找到_到底检查": {
+        "recognition": "OCR",
+        "expected": "高难易度挑战",
+        "roi": [
+            30,
+            110,
+            880,
+            560
+        ],
+        "action": "DoNothing",
+        "post_delay": 200,
+        "next": [
+            "多人房_放弃创建_关闭弹窗"
+        ],
+        "timeout": 1500,
+        "on_error": [
+            "多人房_关卡翻页_4"
+        ]
+    },
+    "多人房_关卡翻页_4": {
+        "recognition": "OCR",
+        "expected": "选择关卡",
+        "roi": [
+            560,
+            15,
+            180,
+            55
+        ],
+        "action": "Swipe",
+        "begin": [
+            450,
+            580,
+            1,
+            1
+        ],
+        "end": [
+            450,
+            220,
+            1,
+            1
+        ],
+        "duration": 600,
+        "post_delay": 900,
+        "next": [
+            "多人房_目标关卡可见",
+            "多人房_未找到_到底检查_2"
+        ],
+        "timeout": 4000,
+        "on_error": [
+            "多人房_兜底恢复"
+        ]
+    },
+    "多人房_未找到_到底检查_2": {
+        "recognition": "OCR",
+        "expected": "高难易度挑战",
+        "roi": [
+            30,
+            110,
+            880,
+            560
+        ],
+        "action": "DoNothing",
+        "post_delay": 200,
+        "next": [
+            "多人房_放弃创建_关闭弹窗"
+        ],
+        "timeout": 1500,
+        "on_error": [
+            "多人房_兜底恢复"
+        ]
+    },
+    "多人房_放弃创建_关闭弹窗": {
+        "recognition": "OCR",
+        "expected": "选择关卡",
+        "roi": [
+            560,
+            15,
+            180,
+            55
+        ],
+        "action": "Click",
+        "target": [
+            1233,
+            60,
+            1,
+            1
+        ],
+        "post_delay": 1500,
+        "next": [
+            "多人房_放弃创建_点主页"
+        ],
+        "timeout": 3000,
+        "on_error": [
+            "多人房_兜底恢复"
+        ]
+    },
+    "多人房_放弃创建_点主页": {
+        "recognition": "OCR",
+        "expected": "多人战",
+        "roi": [
+            30,
+            290,
+            280,
+            160
+        ],
+        "action": "Click",
+        "target": [
+            136,
+            35,
+            1,
+            1
+        ],
+        "post_delay": 2000,
+        "next": [
+            "多人房_放弃创建_回主页确认"
+        ],
+        "timeout": 4000,
+        "on_error": [
+            "多人房_兜底恢复"
+        ]
+    },
+    "多人房_放弃创建_回主页确认": {
+        "recognition": "TemplateMatch",
+        "template": "Main/主界面标识__1207_36_55_49__1157_0_123_135.png",
+        "roi": [
+            1201,
+            30,
+            65,
+            58
+        ],
+        "action": "DoNothing",
+        "post_delay": 300,
+        "timeout": 3000,
         "on_error": [
             "多人房_兜底恢复"
         ]
