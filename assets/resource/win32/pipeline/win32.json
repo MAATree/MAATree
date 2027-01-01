@@ -1,13 +1,23 @@
 {
     "删除前连战次数1": {
         "action": "ClickKey",
-        "key": 14,
+        "key": 8,
         "repeat": 3,
         "repeat_delay": 50,
         "post_delay": 50,
         "pre_delay": 10,
         "next": [
             "输入连战次数"
+        ]
+    },
+    "星垣_清空连战次数": {
+        "action": "ClickKey",
+        "key": 8,
+        "repeat": 6,
+        "repeat_delay": 60,
+        "post_delay": 100,
+        "next": [
+            "星垣_输入连战次数"
         ]
     }
 }
