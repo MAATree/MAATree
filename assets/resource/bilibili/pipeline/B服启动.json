@@ -7,5 +7,11 @@
     },
     "start": {
         "package": "com.bilibili.yjzs.bili/com.gsc.unityasdemo.PrivacyActivity"
+    },
+    "多人战_搜索超时重启": {
+        "package": "com.bilibili.yjzs.bili"
+    },
+    "多人战_搜索超时启动": {
+        "package": "com.bilibili.yjzs.bili/com.gsc.unityasdemo.PrivacyActivity"
     }
 }
