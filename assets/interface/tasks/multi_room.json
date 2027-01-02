@@ -26,10 +26,10 @@
     ],
     "option": {
         "多人房目标关卡": {
-            "default_case": "乐园之影讨伐战",
+            "default_case": "乐园之影讨伐战（风龙）",
             "cases": [
                 {
-                    "name": "乐园之影讨伐战",
+                    "name": "乐园之影讨伐战（风龙）",
                     "pipeline_override": {
                         "多人房_目标关卡可见": {
                             "template": "MultiRoom/关卡_乐园之影讨伐战.png"
@@ -43,7 +43,7 @@
                     }
                 },
                 {
-                    "name": "红莲之影讨伐战",
+                    "name": "红莲之影讨伐战（火龙）",
                     "pipeline_override": {
                         "多人房_目标关卡可见": {
                             "template": "MultiRoom/关卡_红莲之影讨伐战.png"
@@ -57,7 +57,7 @@
                     }
                 },
                 {
-                    "name": "繁星之影讨伐战",
+                    "name": "繁星之影讨伐战（水龙）",
                     "pipeline_override": {
                         "多人房_目标关卡可见": {
                             "template": "MultiRoom/关卡_繁星之影讨伐战.png"
@@ -71,7 +71,7 @@
                     }
                 },
                 {
-                    "name": "禁忌之影讨伐战",
+                    "name": "禁忌之影讨伐战（土龙）",
                     "pipeline_override": {
                         "多人房_目标关卡可见": {
                             "template": "MultiRoom/关卡_禁忌之影讨伐战.png"
