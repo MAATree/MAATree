@@ -1227,7 +1227,37 @@
         ],
         "post_delay": 1800,
         "next": [
-            "多人房_选择支援虚数体弹窗"
+            "多人房_关闭首次助战弹窗",
+            "多人房_队伍界面"
+        ],
+        "timeout": 4000,
+        "on_error": [
+            "多人房_兜底恢复"
+        ]
+    },
+    "多人房_关闭首次助战弹窗": {
+        "recognition": "OCR",
+        "expected": [
+            "选择",
+            "支援",
+            "虚数体"
+        ],
+        "roi": [
+            570,
+            45,
+            230,
+            55
+        ],
+        "action": "Click",
+        "target": [
+            1236,
+            98,
+            1,
+            1
+        ],
+        "post_delay": 1200,
+        "next": [
+            "多人房_队伍界面"
         ],
         "timeout": 4000,
         "on_error": [
@@ -1276,7 +1306,7 @@
         "action": "Click",
         "post_delay": 1500,
         "next": [
-            "多人房_队伍界面"
+            "多人房_点准备"
         ],
         "timeout": 4000,
         "on_error": [
@@ -1339,9 +1369,34 @@
         ],
         "post_delay": 800,
         "next": [
-            "多人房_点准备"
+            "多人房_点空支援槽"
         ],
         "timeout": 3000,
+        "on_error": [
+            "多人房_兜底恢复"
+        ]
+    },
+    "多人房_点空支援槽": {
+        "recognition": "TemplateMatch",
+        "template": "MultiRoom/准备按钮.png",
+        "roi": [
+            1000,
+            560,
+            280,
+            90
+        ],
+        "action": "Click",
+        "target": [
+            953,
+            463,
+            1,
+            1
+        ],
+        "post_delay": 1200,
+        "next": [
+            "多人房_选择支援虚数体弹窗"
+        ],
+        "timeout": 4000,
         "on_error": [
             "多人房_兜底恢复"
         ]
