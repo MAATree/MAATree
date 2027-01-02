@@ -841,7 +841,7 @@
     "多人房_目标关卡可见": {
         "recognition": "TemplateMatch",
         "template": "MultiRoom/关卡_乐园之影讨伐战.png",
-        "threshold": 0.85,
+        "threshold": 0.8,
         "roi": [
             30,
             110,
